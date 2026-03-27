@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercicio do Calculo de Média</title>
+</head>
+<body >
+    <div class="container">     
+        <h2>Calcular Média</h2>
+        <input id="n1" type="number" placeholder="Digite a primeira nota:">
+        <input id="n2" type="number" placeholder="Digite a segunda nota:">
+        <input id="n3" type="number" placeholder="Digite a terceira nota:">
+        <button onclick="verificarAprovacao()">Calcular Média</button>
+        <div id="resultado"></div>
+    </div>
+    <script>
+        function calcularMedia(n1,n2,n3){
+            return (n1+n2+n3)/3;
+        }
+        function verificarAprovacao(){
+            let nota1 = parseInt(document.getElementById("n1").value);
+            let nota2 = parseInt(document.getElementById("n2").value);
+            let nota3 = parseInt(document.getElementById("n3").value);
+            let media = calcularMedia(nota1,nota2,nota3);
+            //let resultado = document.getElementById("resultado");
+            if (media>=6) {
+                document.getElementById("resultado").innerHTML="Você foi aprovado com média "+media.toFixed(1)
+            } else {
+                document.getElementById("resultado").innerHTML="Você foi reprovado com média "+media.toFixed(1)
+            }
+        }
+    </script>
+</body>
+</html>
